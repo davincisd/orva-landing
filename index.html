@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أورفا — سويت الإنتاجية والقراءة العربية</title>
+
+  <meta name="description" content="أورفا (Orva) سويت إنتاجية وقراءة عربية محلية بالكامل: ملاحظات، مهام، يوميات، لوحات كانبان، وقارئ كتب EPUB و PDF عربي. تشتغل بدون إنترنت، بياناتك على جهازك، بدون تتبّع. مجاني للأبد محلياً، مع اشتراك اختياري للمزامنة." />
+  <meta name="theme-color" content="#F4EBD8" />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="أورفا — سويت الإنتاجية والقراءة العربية" />
+  <meta property="og:description" content="سويت إنتاجية وقراءة عربية محلية بالكامل: ملاحظات، مهام، يوميات، لوحات، وقارئ كتب عربي. محلي أولاً، مجاني للأبد محلياً، واشتراك اختياري للمزامنة." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="أورفا · Orva" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="أورفا — سويت الإنتاجية والقراءة العربية" />
+  <meta name="twitter:description" content="سويت إنتاجية وقراءة عربية محلية بالكامل. محلي أولاً، بدون تتبّع." />
+
+  <!-- Favicon: inline SVG kraft 'و'/book mark -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239E835A'/%3E%3Cpath d='M20 16h24a0 0 0 0 1 0 0v30a0 0 0 0 1 0 0H24a4 4 0 0 1-4-4V16z' fill='%23FBF6EC'/%3E%3Crect x='20' y='44' width='24' height='6' rx='3' fill='%237A6440'/%3E%3Crect x='27' y='24' width='12' height='3.5' rx='1.75' fill='%239E835A'/%3E%3Crect x='27' y='31' width='9' height='3.5' rx='1.75' fill='%239E835A'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F4EBD8;
+      --paper-mid: #E8D9BC;
+      --soft: #FBF6EC;
+      --kraft: #9E835A;
+      --kraft-deep: #7A6440;
+      --ink: #3A3226;
+      --soft-ink: #6B5E48;
+      --olive: #6B7B53;
+
+      --r-lg: 28px;
+      --r-md: 22px;
+      --r-sm: 16px;
+
+      --shadow-soft: 0 10px 30px -12px rgba(58, 50, 38, 0.22);
+      --shadow-mid: 0 18px 46px -18px rgba(58, 50, 38, 0.30);
+      --shadow-lift: 0 26px 60px -22px rgba(58, 50, 38, 0.38);
+
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --t: 0.35s;
+
+      --maxw: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* soft paper texture via layered radial blooms — no off-palette colors */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(900px 600px at 85% -8%, rgba(232, 217, 188, 0.85), transparent 60%),
+        radial-gradient(820px 560px at -5% 12%, rgba(251, 246, 236, 0.7), transparent 55%),
+        radial-gradient(700px 700px at 50% 115%, rgba(232, 217, 188, 0.6), transparent 60%);
+      pointer-events: none;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(20px, 5vw, 40px); }
+
+    section { position: relative; }
+
+    /* ---------- Typography ---------- */
+    h1, h2, h3 { font-weight: 800; line-height: 1.18; color: var(--ink); letter-spacing: -0.01em; }
+    .eyebrow {
+      display: inline-block;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 2.4vw, 0.95rem);
+      color: var(--kraft-deep);
+      background-color: var(--soft);
+      padding: 0.5em 1.15em;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+    }
+    .lead { color: var(--soft-ink); font-size: clamp(1.02rem, 2.6vw, 1.22rem); font-weight: 500; }
+    .section-kicker { color: var(--kraft-deep); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55em;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.5vw, 1.08rem);
+      padding: 0.95em 1.8em;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), background-color var(--t) var(--ease);
+      will-change: transform;
+    }
+    .btn:focus-visible { outline: 3px solid var(--kraft-deep); outline-offset: 3px; }
+    .btn-primary {
+      background-color: var(--kraft);
+      color: var(--soft);
+      box-shadow: var(--shadow-mid);
+    }
+    .btn-primary:hover { background-color: var(--kraft-deep); transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+    .btn-secondary {
+      background-color: var(--soft);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-secondary:hover { background-color: #fff; transform: translateY(-3px); box-shadow: var(--shadow-mid); }
+
+    /* ---------- Header ---------- */
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      background-color: rgba(244, 235, 216, 0.72);
+      box-shadow: 0 2px 0 rgba(158, 131, 90, 0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 14px;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 0.6em; font-weight: 900; font-size: 1.4rem; color: var(--ink); }
+    .brand .logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background-color: var(--kraft);
+      display: grid; place-items: center;
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+    }
+    .brand .logo svg { width: 22px; height: 22px; }
+    .brand small { font-weight: 500; font-size: 0.78rem; color: var(--soft-ink); letter-spacing: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      font-weight: 500;
+      color: var(--soft-ink);
+      padding: 0.5em 0.95em;
+      border-radius: 999px;
+      transition: color var(--t) var(--ease), background-color var(--t) var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); background-color: var(--soft); }
+    .nav-links a.nav-cta { background-color: var(--kraft); color: var(--soft); font-weight: 700; box-shadow: var(--shadow-soft); }
+    .nav-links a.nav-cta:hover { background-color: var(--kraft-deep); color: var(--soft); }
+    @media (max-width: 760px) { .nav-links .hide-sm { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: clamp(48px, 9vw, 96px); padding-bottom: clamp(40px, 8vw, 80px); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(36px, 6vw, 72px);
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 11vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 0.5em;
+      letter-spacing: -0.02em;
+    }
+    .hero .sub {
+      display: block;
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--kraft-deep);
+      margin-top: 0.35em;
+      line-height: 1.3;
+    }
+    .hero p.lead { margin-top: 1.2em; max-width: 46ch; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2em; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 2em; color: var(--soft-ink); font-weight: 500; font-size: 0.95rem; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 0.5em; }
+    .hero-trust .dot { width: 9px; height: 9px; border-radius: 50%; background-color: var(--olive); flex-shrink: 0; }
+
+    /* Hero visual: stacked frosted app cards */
+    .hero-visual { position: relative; min-height: 420px; }
+    .glass {
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      background-color: rgba(251, 246, 236, 0.66);
+    }
+    .mock {
+      position: absolute;
+      border-radius: var(--r-md);
+      padding: 18px;
+      box-shadow: var(--shadow-lift);
+    }
+    .mock-1 { inset-inline-end: 0; top: 18px; width: 64%; background-color: var(--soft); }
+    .mock-2 { inset-inline-start: 0; top: 120px; width: 60%; }
+    .mock-3 { inset-inline-end: 30px; bottom: 0; width: 56%; background-color: var(--paper-mid); }
+    .mock-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .mock-head .ic { width: 30px; height: 30px; border-radius: 9px; background-color: var(--kraft); display: grid; place-items: center; flex-shrink: 0; }
+    .mock-head .ic svg { width: 17px; height: 17px; }
+    .mock-head b { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+    .bar { height: 9px; border-radius: 999px; background-color: var(--paper-mid); margin-bottom: 9px; }
+    .mock-2 .bar { background-color: rgba(158,131,90,0.22); }
+    .bar.w90 { width: 90%; } .bar.w70 { width: 70%; } .bar.w55 { width: 55%; } .bar.w40 { width: 40%; }
+    .chip-row { display: flex; gap: 7px; margin-top: 4px; flex-wrap: wrap; }
+    .chip { font-size: 0.72rem; font-weight: 700; color: var(--soft); background-color: var(--kraft); padding: 0.3em 0.8em; border-radius: 999px; }
+    .chip.olive { background-color: var(--olive); }
+    .chip.soft { background-color: var(--paper-mid); color: var(--kraft-deep); }
+    .task { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    .task .box { width: 18px; height: 18px; border-radius: 6px; background-color: var(--paper-mid); flex-shrink: 0; }
+    .task.done .box { background-color: var(--olive); }
+    .task.done .bar { background-color: rgba(107,123,83,0.3); margin: 0; flex: 1; }
+    .task .bar { margin: 0; flex: 1; }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 360px; max-width: 460px; margin-inline: auto; width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .hero-visual { min-height: 330px; }
+      .mock { padding: 14px; }
+    }
+
+    /* ---------- Section shell ---------- */
+    .band { padding-block: clamp(56px, 9vw, 104px); }
+    .band-soft { background-color: var(--paper-mid); }
+    .sec-head { max-width: 680px; margin-bottom: clamp(34px, 5vw, 54px); }
+    .sec-head h2 { font-size: clamp(2rem, 6vw, 3.1rem); margin-top: 0.45em; }
+    .sec-head p { margin-top: 0.7em; }
+    .center { text-align: center; margin-inline: auto; }
+
+    /* ---------- Features ---------- */
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2.4vw, 26px); }
+    .feature {
+      background-color: var(--soft);
+      border-radius: var(--r-lg);
+      padding: clamp(24px, 3.4vw, 38px);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .feature:hover { transform: translateY(-6px); box-shadow: var(--shadow-mid); }
+    .feature .ficon {
+      width: 60px; height: 60px; border-radius: 18px;
+      background-color: var(--paper-mid);
+      display: grid; place-items: center;
+      margin-bottom: 20px;
+    }
+    .feature .ficon svg { width: 30px; height: 30px; }
+    .feature h3 { font-size: clamp(1.25rem, 3.4vw, 1.55rem); }
+    .feature p { color: var(--soft-ink); margin-top: 0.5em; font-weight: 500; }
+    @media (max-width: 680px) { .features { grid-template-columns: 1fr; } }
+
+    /* ---------- Philosophy ---------- */
+    .philo {
+      background-color: var(--soft);
+      border-radius: var(--r-lg);
+      padding: clamp(34px, 6vw, 70px);
+      box-shadow: var(--shadow-mid);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .philo .tagword { font-size: clamp(1.7rem, 5vw, 2.8rem); font-weight: 900; color: var(--ink); line-height: 1.35; max-width: 22ch; margin-inline: auto; }
+    .philo .tagword em { font-style: normal; color: var(--olive); }
+    .philo .tagword .k { color: var(--kraft-deep); }
+    .philo-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(34px, 5vw, 50px); }
+    .pstep { background-color: var(--paper); border-radius: var(--r-md); padding: 26px 20px; box-shadow: var(--shadow-soft); }
+    .pstep .n { width: 44px; height: 44px; border-radius: 13px; background-color: var(--kraft); color: var(--soft); font-weight: 900; font-size: 1.2rem; display: grid; place-items: center; margin: 0 auto 14px; }
+    .pstep b { display: block; font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+    .pstep span { color: var(--soft-ink); font-weight: 500; font-size: 0.96rem; }
+    @media (max-width: 680px) { .philo-steps { grid-template-columns: 1fr; } }
+
+    /* ---------- Pricing ---------- */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.6vw, 26px); align-items: stretch; }
+    .tier {
+      background-color: var(--soft);
+      border-radius: var(--r-lg);
+      padding: clamp(28px, 3.6vw, 40px);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .tier:hover { transform: translateY(-6px); box-shadow: var(--shadow-mid); }
+    .tier.featured {
+      background-color: var(--kraft);
+      color: var(--soft);
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-10px);
+    }
+    .tier.featured:hover { transform: translateY(-16px); }
+    @media (max-width: 860px) { .tier.featured, .tier.featured:hover { transform: none; } }
+    .tier .badge {
+      align-self: flex-start;
+      font-size: 0.78rem; font-weight: 800;
+      background-color: var(--olive); color: var(--soft);
+      padding: 0.4em 1em; border-radius: 999px; margin-bottom: 14px;
+    }
+    .tier.featured .badge { background-color: var(--soft); color: var(--kraft-deep); }
+    .tier .tname { font-size: 1.4rem; font-weight: 800; }
+    .tier .price { font-size: clamp(2.4rem, 6vw, 3rem); font-weight: 900; line-height: 1.1; margin-top: 0.25em; letter-spacing: -0.02em; }
+    .tier .price small { font-size: 1rem; font-weight: 600; color: var(--soft-ink); }
+    .tier.featured .price small { color: rgba(251,246,236,0.85); }
+    .tier .price-note { font-weight: 600; color: var(--soft-ink); font-size: 0.92rem; min-height: 1.4em; }
+    .tier.featured .price-note { color: rgba(251,246,236,0.9); }
+    .tier ul { list-style: none; margin: 22px 0; display: grid; gap: 12px; flex: 1; }
+    .tier li { display: flex; align-items: flex-start; gap: 0.6em; font-weight: 500; color: var(--soft-ink); }
+    .tier.featured li { color: rgba(251,246,236,0.95); }
+    .tier li .tick { width: 22px; height: 22px; border-radius: 7px; background-color: var(--paper-mid); display: grid; place-items: center; flex-shrink: 0; margin-top: 3px; }
+    .tier li .tick svg { width: 13px; height: 13px; }
+    .tier.featured li .tick { background-color: rgba(251,246,236,0.22); }
+    .tier .btn { width: 100%; margin-top: auto; }
+    .tier.featured .btn-primary { background-color: var(--soft); color: var(--kraft-deep); }
+    .tier.featured .btn-primary:hover { background-color: #fff; }
+    .pricing-foot { text-align: center; margin-top: 28px; color: var(--soft-ink); font-weight: 500; font-size: 0.95rem; }
+    @media (max-width: 860px) { .pricing { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
+
+    /* ---------- Final CTA ---------- */
+    .finalcta {
+      background-color: var(--kraft-deep);
+      border-radius: var(--r-lg);
+      padding: clamp(38px, 6vw, 76px);
+      text-align: center;
+      box-shadow: var(--shadow-mid);
+    }
+    .finalcta h2 { color: var(--soft); font-size: clamp(1.9rem, 5.5vw, 3rem); }
+    .finalcta p { color: rgba(251,246,236,0.85); margin-top: 0.7em; font-weight: 500; font-size: clamp(1rem, 2.6vw, 1.2rem); max-width: 52ch; margin-inline: auto; }
+    .finalcta .hero-cta { justify-content: center; margin-top: 2em; }
+    .finalcta .btn-secondary { background-color: var(--soft); }
+
+    /* ---------- Footer ---------- */
+    footer.site { padding-block: clamp(40px, 6vw, 60px); }
+    .foot-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+    .foot-brand { display: flex; align-items: center; gap: 0.6em; font-weight: 900; font-size: 1.2rem; }
+    .foot-brand .logo { width: 34px; height: 34px; border-radius: 10px; background-color: var(--kraft); display: grid; place-items: center; }
+    .foot-brand .logo svg { width: 19px; height: 19px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+    .foot-links a { color: var(--soft-ink); font-weight: 500; padding: 0.5em 1em; border-radius: 999px; transition: color var(--t) var(--ease), background-color var(--t) var(--ease); }
+    .foot-links a:hover { color: var(--ink); background-color: var(--soft); }
+    .foot-copy { color: var(--soft-ink); font-weight: 500; font-size: 0.9rem; margin-top: 22px; }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: 0.08s; }
+    .reveal.d2 { transition-delay: 0.16s; }
+    .reveal.d3 { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+      .btn:hover, .feature:hover, .tier:hover { transform: none; }
+    }
+
+    .skip {
+      position: absolute; inset-inline-start: 16px; top: -60px;
+      background-color: var(--kraft); color: var(--soft);
+      padding: 0.7em 1.2em; border-radius: 999px; font-weight: 700;
+      z-index: 100; transition: top var(--t) var(--ease);
+    }
+    .skip:focus { top: 14px; }
+  </style>
+</head>
+<body>
+  <a href="#features" class="skip">تخطَّ إلى المحتوى</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site">
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="أورفا — الصفحة الرئيسية">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 5h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8.5A1.5 1.5 0 0 1 7 16.5V5z" fill="#FBF6EC"/><rect x="7" y="16.5" width="10" height="2.4" rx="1.2" fill="#7A6440"/></svg>
+        </span>
+        <span>أورفا <small>ORVA</small></span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#features" class="hide-sm">المزايا</a>
+        <a href="#how" class="hide-sm">الفلسفة</a>
+        <a href="#pricing" class="hide-sm">الأسعار</a>
+        <a href="#download" class="nav-cta">حمّل أورفا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== Hero ===== -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">إنتاجيتك وقراءتك — على جهازك أنت</span>
+          <h1 id="hero-title" class="reveal d1">
+            أورفا
+            <span class="sub">سويت الإنتاجية والقراءة العربية، محلية بالكامل</span>
+          </h1>
+          <p class="lead reveal d2">كل أدواتك في مكان واحد — ملاحظات، مهام، يوميات، لوحات، وقارئ كتب عربي. تشتغل بدون إنترنت، بياناتك على جهازك، بدون تتبّع.</p>
+          <div class="hero-cta reveal d3">
+            <a href="#download" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="#FBF6EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              حمّل أورفا
+            </a>
+            <a href="#features" class="btn btn-secondary">شوف المزايا</a>
+          </div>
+          <div class="hero-trust reveal d3">
+            <span><i class="dot" aria-hidden="true"></i> يشتغل أوفلاين</span>
+            <span><i class="dot" aria-hidden="true"></i> بدون تتبّع</span>
+            <span><i class="dot" aria-hidden="true"></i> مجاني للأبد محلياً</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal d2" aria-hidden="true">
+          <!-- Notes card -->
+          <div class="mock mock-1 glass">
+            <div class="mock-head">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4h9l3 3v13H6V4z" stroke="#FBF6EC" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="#FBF6EC" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <b>ملاحظات مترابطة</b>
+            </div>
+            <div class="bar w90"></div>
+            <div class="bar w70"></div>
+            <div class="bar w55"></div>
+            <div class="chip-row"><span class="chip">#فكرة</span><span class="chip soft">#مشروع</span></div>
+          </div>
+          <!-- Tasks card -->
+          <div class="mock mock-2 glass">
+            <div class="mock-head">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#FBF6EC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <b>مهام اليوم</b>
+            </div>
+            <div class="task done"><span class="box"><svg viewBox="0 0 24 24" fill="none" width="12" height="12" style="margin:auto"><path d="M5 12.5l4 4 10-10" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bar"></span></div>
+            <div class="task"><span class="box"></span><span class="bar"></span></div>
+            <div class="task"><span class="box"></span><span class="bar w70"></span></div>
+          </div>
+          <!-- Reader card -->
+          <div class="mock mock-3">
+            <div class="mock-head">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 6c-2-1.3-4.5-1.3-7 0v11c2.5-1.3 5-1.3 7 0 2-1.3 4.5-1.3 7 0V6c-2.5-1.3-5-1.3-7 0z" stroke="#FBF6EC" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v11" stroke="#FBF6EC" stroke-width="1.8"/></svg></span>
+              <b>قارئ عربي</b>
+            </div>
+            <div class="bar w90"></div>
+            <div class="bar w90"></div>
+            <div class="bar w70"></div>
+            <div class="chip-row"><span class="chip olive">EPUB</span><span class="chip olive">PDF</span><span class="chip soft">RTL</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section id="features" class="band band-soft" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="section-kicker">كل شي في تطبيق واحد</span>
+          <h2 id="features-title">مزايا مصمّمة للعربية، تحترم خصوصيتك</h2>
+          <p class="lead">سويت متكاملة تجمع الإنتاجية والقراءة في تجربة عربية أصيلة — سريعة، محلية، وبدون فوضى.</p>
+        </div>
+        <div class="features">
+          <article class="feature reveal">
+            <div class="ficon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7a8 4 0 0 0 16 0 8 4 0 0 0-16 0v10a8 4 0 0 0 16 0V7" stroke="#7A6440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14.5l2 2 4-4" stroke="#6B7B53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>يشتغل أوفلاين</h3>
+            <p>كل شي محلي وسريع، بياناتك ما تطلع من جهازك.</p>
+          </article>
+          <article class="feature reveal d1">
+            <div class="ficon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 6c-2.2-1.4-5-1.4-7.5 0v12c2.5-1.4 5.3-1.4 7.5 0 2.2-1.4 5-1.4 7.5 0V6c-2.5-1.4-5.3-1.4-7.5 0z" stroke="#7A6440" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v12" stroke="#7A6440" stroke-width="2"/></svg>
+            </div>
+            <h3>قارئ EPUB و PDF عربي</h3>
+            <p>قراءة عربية أصيلة بدعم RTL كامل، تظليل وملاحظات.</p>
+          </article>
+          <article class="feature reveal d2">
+            <div class="ficon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 8a8 8 0 0 1 13.5-3M20 4v5h-5" stroke="#7A6440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16a8 8 0 0 1-13.5 3M4 20v-5h5" stroke="#6B7B53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>مزامنة بين الأجهزة</h3>
+            <p>اشتراك اختياري يزامن كل شي بين الموبايل والديسكتوب.</p>
+          </article>
+          <article class="feature reveal d3">
+            <div class="ficon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="9" rx="1.6" stroke="#7A6440" stroke-width="2"/><rect x="13" y="4" width="7" height="5" rx="1.6" stroke="#6B7B53" stroke-width="2"/><rect x="13" y="11" width="7" height="9" rx="1.6" stroke="#7A6440" stroke-width="2"/><rect x="4" y="15" width="7" height="5" rx="1.6" stroke="#6B7B53" stroke-width="2"/></svg>
+            </div>
+            <h3>سويت إنتاجية كاملة</h3>
+            <p>ملاحظات مترابطة، مهام، يوميات بتتبّع المزاج، لوحات كانبان، وتقويم.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Philosophy / How it works ===== -->
+    <section id="how" class="band" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="philo reveal">
+          <span class="section-kicker">الفلسفة</span>
+          <h2 id="how-title" class="tagword" style="margin-top:0.5em">
+            <span class="k">محلي أولاً</span> (local-first). <em>مجاني للأبد محلياً</em>، وتدفع فقط لو احتجت المزامنة والمزايا الاجتماعية.
+          </h2>
+          <div class="philo-steps">
+            <div class="pstep">
+              <div class="n" aria-hidden="true">١</div>
+              <b>حمّل واشتغل فوراً</b>
+              <span>بدون حساب، بدون إنترنت. تفتح التطبيق وتبدأ.</span>
+            </div>
+            <div class="pstep">
+              <div class="n" aria-hidden="true">٢</div>
+              <b>بياناتك تبقى عندك</b>
+              <span>كل ملاحظاتك وكتبك مخزّنة محلياً على جهازك.</span>
+            </div>
+            <div class="pstep">
+              <div class="n" aria-hidden="true">٣</div>
+              <b>زامِن لو حبيت</b>
+              <span>فعّل الاشتراك لمزامنة سحابية ومزايا اجتماعية.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Pricing ===== -->
+    <section id="pricing" class="band band-soft" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <span class="section-kicker">خطط واضحة</span>
+          <h2 id="pricing-title">ادفع فقط مقابل ما تحتاجه</h2>
+          <p class="lead">المزايا المحلية مجانية للأبد. الاشتراك يضيف المزامنة السحابية والمزايا الاجتماعية فقط.</p>
+        </div>
+
+        <div class="pricing">
+          <!-- Free -->
+          <div class="tier reveal">
+            <div class="tname">مجاني</div>
+            <div class="price">٠ <small>للأبد</small></div>
+            <div class="price-note">كل المزايا المحلية</div>
+            <ul>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ملاحظات، مهام، ويوميات</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> لوحات كانبان وتقويم</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> قارئ EPUB و PDF عربي</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> يشتغل أوفلاين بالكامل</li>
+            </ul>
+            <a href="#download" class="btn btn-secondary">ابدأ مجاناً</a>
+          </div>
+
+          <!-- Premium (recommended) -->
+          <div class="tier featured reveal d1">
+            <span class="badge">الأكثر اختياراً</span>
+            <div class="tname">بريميوم — اشتراك</div>
+            <div class="price">٥$ <small>/ شهر</small></div>
+            <div class="price-note">أو ٥٠$ سنوياً (وفّر شهرين)</div>
+            <ul>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> كل مزايا الخطة المجانية</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> مزامنة سحابية بين كل أجهزتك</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> مزايا اجتماعية ومشاركة</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> نسخ احتياطي تلقائي</li>
+            </ul>
+            <a href="#download" class="btn btn-primary">اشترك الآن</a>
+          </div>
+
+          <!-- Lifetime -->
+          <div class="tier reveal d2">
+            <span class="badge" style="background-color:var(--kraft-deep)">دفعة واحدة</span>
+            <div class="tname">مدى الحياة</div>
+            <div class="price">١٠٠$ <small>مرة واحدة</small></div>
+            <div class="price-note">كل مزايا البريميوم للأبد</div>
+            <ul>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> كل مزايا البريميوم</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> دفعة واحدة بدون اشتراك شهري</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> كل التحديثات المستقبلية</li>
+              <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="#7A6440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> دعم ذو أولوية</li>
+            </ul>
+            <a href="#download" class="btn btn-secondary">اشترِ مدى الحياة</a>
+          </div>
+        </div>
+        <p class="pricing-foot reveal">جميع الأسعار بالدولار الأمريكي. تُدار المدفوعات بأمان عبر مزوّد دفع موثوق. يمكنك الإلغاء في أي وقت.</p>
+      </div>
+    </section>
+
+    <!-- ===== Final CTA ===== -->
+    <section class="band" id="download" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="finalcta reveal">
+          <h2 id="cta-title">جرّب أورفا اليوم</h2>
+          <p>نزّل أورفا وابدأ على طول — مجاني للأبد محلياً، بدون حساب، وبدون تتبّع. زامِن لاحقاً متى ما احتجت.</p>
+          <div class="hero-cta">
+            <a href="#download" class="btn btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="#3A3226" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              حمّل أورفا
+            </a>
+            <a href="#pricing" class="btn btn-primary" style="background-color:var(--kraft)">شوف الأسعار</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 5h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8.5A1.5 1.5 0 0 1 7 16.5V5z" fill="#FBF6EC"/><rect x="7" y="16.5" width="10" height="2.4" rx="1.2" fill="#7A6440"/></svg>
+          </span>
+          <span>أورفا</span>
+        </div>
+        <nav class="foot-links" aria-label="روابط التذييل">
+          <a href="#privacy">سياسة الخصوصية</a>
+          <a href="#terms">شروط الاستخدام</a>
+          <a href="#contact">تواصل</a>
+        </nav>
+      </div>
+      <p class="foot-copy">أورفا © 2026 — سويت الإنتاجية والقراءة العربية. محلي أولاً، بدون تتبّع.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-reveal — respects prefers-reduced-motion
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
